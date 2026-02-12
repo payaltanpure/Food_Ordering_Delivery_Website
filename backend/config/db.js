@@ -1,11 +1,15 @@
 import mongoose from "mongoose";
 
-export const  connectDB = async () =>{
+export const connectDB = async () => {
+    const uri = process.env.MONGO_URI || "your_mongodb_connection_string_here";
+    try {
+        await mongoose.connect(uri);
+        console.log("DB Connected");
+    } catch (err) {
+        console.error("DB connection error:", err);
+        process.exit(1);
+    }
+};
 
-    await mongoose.connect('mongodb+srv://payal:Payal2005@cluster0.fvqoyfe.mongodb.net/').then(()=>console.log("DB Connected"));
-    
-}
-
-
-// add your mongoDB connection string above.
-// Do not use '@' symbol in your databse user's password else it will show an error.
+// Set your MongoDB connection string in `backend/.env` as `MONGO_URI`.
+// Example: MONGO_URI="mongodb+srv://<user>:<password>@cluster0.example.mongodb.net/mydb"
